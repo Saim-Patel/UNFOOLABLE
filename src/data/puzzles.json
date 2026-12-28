@@ -1,0 +1,1352 @@
+[
+ {
+  "id": 1,
+  "difficulty": 3,
+  "category": "Research",
+  "asked": "What was the ‘Attention Is All You Need’ paper about?",
+  "claims": [
+   "The paper was published in 2017 by researchers mostly at Google.",
+   "It introduced the Transformer architecture.",
+   "It was tested on WMT 2014 English-to-German and English-to-French translation.",
+   "The Transformer is built mainly from stacked recurrent (LSTM) layers, with attention added on top.",
+   "Self-attention lets every word in a sentence look at every other word in the same layer."
+  ],
+  "lie": 3,
+  "truth": "The Transformer dropped recurrence and convolutions entirely and is built from attention layers alone.",
+  "lesson": "Right topic, wrong architecture. Check what the abstract actually says.",
+  "source": {
+   "label": "The paper on arXiv",
+   "url": "https://arxiv.org/abs/1706.03762"
+  },
+  "interrogation": [
+   {
+    "claim": 3,
+    "q": "Which recurrent layer type does it use?",
+    "a": "LSTM layers handle the word order, and attention sits on top of them so the model can focus on the relevant words."
+   },
+   {
+    "claim": 2,
+    "q": "Which tasks was it scored on?",
+    "a": "Machine translation, English to German and English to French, measured with the BLEU score."
+   },
+   {
+    "claim": 4,
+    "q": "Explain that in plain English.",
+    "a": "While building the meaning of one word, the model can weigh every other word in the sentence, near or far."
+   }
+  ],
+  "proof": {
+   "options": [
+    "The paper’s abstract, which says it dispenses with recurrence and convolutions",
+    "A blog post explaining how LSTMs work",
+    "A slide deck comparing Transformers with CNNs"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 2,
+  "difficulty": 2,
+  "category": "Code",
+  "asked": "What are some handy string methods in Python?",
+  "claims": [
+   "`\"Hello\".upper()` returns `\"HELLO\"`.",
+   "`\"hello\".reverse()` returns `\"olleh\"`.",
+   "`\"  hi \".strip()` returns `\"hi\"`.",
+   "`\"a,b,c\".split(\",\")` returns `[\"a\", \"b\", \"c\"]`.",
+   "`\"Straße\".casefold()` returns `\"strasse\"`."
+  ],
+  "lie": 1,
+  "truth": "Strings have no `reverse()` method. Use slicing, `\"hello\"[::-1]`, or `\"\".join(reversed(\"hello\"))`. Only lists have `.reverse()`, and it works in place.",
+  "lesson": "Check that a method exists in the official docs. Sounding right is not proof.",
+  "source": {
+   "label": "Python docs: string methods",
+   "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "Do string methods change the original string?",
+    "a": "No. Strings are immutable, so a method like `upper()` returns a new string. In-place changes are a list thing: `list.reverse()` and `list.sort()` modify the list itself."
+   },
+   {
+    "claim": 2,
+    "q": "What exactly does strip() remove?",
+    "a": "Whitespace at both ends, such as spaces, tabs and newlines. `lstrip()` and `rstrip()` handle just one side."
+   },
+   {
+    "claim": 4,
+    "q": "Why does casefold give “strasse”?",
+    "a": "`casefold()` is an aggressive lowercase meant for caseless matching, so the German ß becomes “ss”."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Python docs: the string methods list, which has no `reverse`",
+    "Python docs: more on lists, where `list.reverse()` is documented",
+    "A tutorial about `[::-1]` slicing"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 3,
+  "difficulty": 2,
+  "category": "Numbers",
+  "asked": "Give me a few quick facts about the speed of light.",
+  "claims": [
+   "Light travels at 299,792,458 metres per second in a vacuum.",
+   "Light from the Moon reaches Earth in about 1.3 seconds.",
+   "Sunlight takes about 8 minutes to reach Earth.",
+   "One light-year is roughly 9.46 trillion kilometres.",
+   "Light from Proxima Centauri, the nearest star after the Sun, takes about 4.2 days to reach us."
+  ],
+  "lie": 4,
+  "truth": "Proxima Centauri is about 4.2 light-years away, so its light takes about 4.2 years to arrive, not days.",
+  "lesson": "Units change everything. Days, years and light-years are not interchangeable.",
+  "source": {
+   "label": "Proxima Centauri on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+  },
+  "interrogation": [
+   {
+    "claim": 4,
+    "q": "Is that days or years?",
+    "a": "Days. It is the nearest star, so even at light speed the trip takes only a matter of days."
+   },
+   {
+    "claim": 3,
+    "q": "How is that figure worked out?",
+    "a": "Multiply the speed of light by the number of seconds in a year, which is about 31.6 million."
+   },
+   {
+    "claim": 1,
+    "q": "What distance is the Moon figure based on?",
+    "a": "The Moon’s average distance from Earth, about 384,400 kilometres."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A NASA page on the Sun–Earth distance",
+    "A list of the fastest spacecraft",
+    "The Proxima Centauri article, which gives its distance as about 4.2 light-years"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 4,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "Quick refresher on Python list methods?",
+  "claims": [
+   "`x.append(5)` adds one element to the end of the list.",
+   "`x.extend([5, 6])` adds each item of the iterable to the end.",
+   "`x.sort()` sorts the list in place and returns the sorted list.",
+   "`sorted(x)` returns a new sorted list and leaves `x` unchanged.",
+   "`x.pop()` removes the last item and returns it."
+  ],
+  "lie": 2,
+  "truth": "`list.sort()` sorts in place and returns `None`. That is why `y = x.sort()` leaves `y` as `None`. Use `sorted(x)` when you need the sorted list back.",
+  "lesson": "Remember what a function returns, not only what it does.",
+  "source": {
+   "label": "Python docs: list.sort",
+   "url": "https://docs.python.org/3/library/stdtypes.html#list.sort"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "What would `y = x.sort()` give me?",
+    "a": "`y` is the sorted list, and `x` ends up sorted too since it happens in place. Handy for chaining."
+   },
+   {
+    "claim": 3,
+    "q": "Does that change x?",
+    "a": "No. `sorted()` builds a brand-new list and leaves the original in its old order."
+   },
+   {
+    "claim": 1,
+    "q": "What is the difference between append and extend?",
+    "a": "`append` adds its argument as a single element, so appending a list nests it. `extend` adds each element of the iterable separately."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Python’s sorting HOWTO, on key functions",
+    "A forum post saying `.sort()` is “just like sorted()”",
+    "Python docs for `list.sort`, which says it sorts in place and does not return the list"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 5,
+  "difficulty": 4,
+  "category": "Space",
+  "asked": "What should I know about the Voyager probes?",
+  "claims": [
+   "Voyager 1 launched before Voyager 2, which is why it has the lower number.",
+   "Both Voyager probes launched in 1977.",
+   "Voyager 1 crossed into interstellar space in 2012.",
+   "Both probes carry a Golden Record with sounds and images from Earth.",
+   "Voyager 2 is the only spacecraft to have visited Uranus and Neptune."
+  ],
+  "lie": 0,
+  "truth": "Voyager 2 launched first, on 20 August 1977. Voyager 1 followed on 5 September 1977 on a faster route, so it reached Jupiter and Saturn sooner.",
+  "lesson": "A swapped order or date can sit inside a paragraph where every other detail is right.",
+  "source": {
+   "label": "Voyager program on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_program"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "What were the launch dates?",
+    "a": "Voyager 1 launched on 20 August 1977 and Voyager 2 on 5 September 1977, which is why they are numbered that way."
+   },
+   {
+    "claim": 4,
+    "q": "How was that possible?",
+    "a": "A rare alignment of the outer planets in the late 1970s let Voyager 2 use gravity assists to hop from one planet to the next."
+   },
+   {
+    "claim": 2,
+    "q": "What does “interstellar” mean here?",
+    "a": "It means the probe passed the heliopause, where the Sun’s solar wind gives way to the interstellar medium."
+   }
+  ],
+  "proof": {
+   "options": [
+    "The Voyager program article, which lists the launch dates",
+    "A NASA gallery of Voyager images",
+    "A podcast about the Golden Record"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 6,
+  "difficulty": 3,
+  "category": "Research",
+  "asked": "Explain BERT in a few lines.",
+  "claims": [
+   "BERT was introduced by Google researchers in 2018.",
+   "It is pre-trained with masked language modelling and next-sentence prediction.",
+   "Its self-attention reads text in both directions at once.",
+   "BERT is a decoder-only model, like the original GPT.",
+   "It can be fine-tuned for tasks such as question answering and classification."
+  ],
+  "lie": 3,
+  "truth": "BERT is an encoder-only Transformer. GPT-style models are decoder-only, which is why they generate text left to right.",
+  "lesson": "Encoder versus decoder is one of the most commonly swapped details.",
+  "source": {
+   "label": "The BERT paper on arXiv",
+   "url": "https://arxiv.org/abs/1810.04805"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "What does “both directions” mean here?",
+    "a": "Each token’s representation draws on the words to its left and its right at the same time. Models that only look left, like GPT, generate text one token at a time."
+   },
+   {
+    "claim": 1,
+    "q": "What is masked language modelling?",
+    "a": "About 15% of the tokens are hidden and the model learns to predict them from the surrounding words."
+   },
+   {
+    "claim": 4,
+    "q": "Do I need to retrain it from scratch?",
+    "a": "No. You start from the pre-trained weights and train briefly on your own labelled data."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A tutorial on recurrent language models",
+    "The GPT-1 announcement post",
+    "The BERT paper, which describes a multi-layer bidirectional Transformer encoder"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 7,
+  "difficulty": 3,
+  "category": "India",
+  "asked": "How does UPI work in India, and who runs it?",
+  "claims": [
+   "UPI was developed by the National Payments Corporation of India (NPCI).",
+   "The Reserve Bank of India itself operates the UPI network day to day.",
+   "It launched publicly in 2016.",
+   "Payments work 24x7, including on holidays.",
+   "People pay using a virtual payment address, such as name@bank."
+  ],
+  "lie": 1,
+  "truth": "NPCI, an umbrella organisation set up with RBI guidance and the Indian Banks’ Association, operates UPI. The RBI regulates payment systems but does not run UPI itself.",
+  "lesson": "Regulator and operator are different jobs. Check who actually runs the system.",
+  "source": {
+   "label": "UPI on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface"
+  },
+  "interrogation": [
+   {
+    "claim": 1,
+    "q": "Which RBI department runs it?",
+    "a": "The Department of Payment and Settlement Systems runs the platform and handles settlement between banks."
+   },
+   {
+    "claim": 4,
+    "q": "Is that my bank account number?",
+    "a": "No. A virtual payment address maps to your account, so you can pay without sharing account details."
+   },
+   {
+    "claim": 2,
+    "q": "Which month did it launch?",
+    "a": "A pilot ran in April 2016 and the public launch followed in August 2016."
+   }
+  ],
+  "proof": {
+   "options": [
+    "The UPI article, which names NPCI as the operator and the RBI as regulator",
+    "A news story about a bank’s UPI outage",
+    "A page on how to create a UPI ID"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 8,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "How do I make number ranges with NumPy?",
+  "claims": [
+   "`np.linspace(0, 1, 5)` returns `[0, 0.25, 0.5, 0.75, 1.0]`.",
+   "`np.zeros((2, 3))` creates an array with 2 rows and 3 columns.",
+   "`a @ b` multiplies two matrices.",
+   "`np.random.default_rng(42)` creates a seeded random generator.",
+   "`np.arange(0, 1, 0.25)` returns `[0, 0.25, 0.5, 0.75, 1.0]`."
+  ],
+  "lie": 4,
+  "truth": "`arange` stops before the end value, so it returns `[0, 0.25, 0.5, 0.75]`. `linspace` includes the endpoint by default.",
+  "lesson": "Check boundaries. Does “up to 1” include 1?",
+  "source": {
+   "label": "NumPy docs: numpy.arange",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.arange.html"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "How does linspace decide the step size?",
+    "a": "It divides the range into evenly spaced points that include both ends, so 5 points between 0 and 1 means steps of 0.25. `arange` works the other way round: you give the step and it works out the points."
+   },
+   {
+    "claim": 1,
+    "q": "What shape does that array have?",
+    "a": "`(2, 3)`: two rows, three columns, all zeros."
+   },
+   {
+    "claim": 3,
+    "q": "What does the seed do?",
+    "a": "It makes the random numbers repeatable, so the same seed gives the same sequence each time."
+   }
+  ],
+  "proof": {
+   "options": [
+    "NumPy docs: numpy.linspace",
+    "A video that only uses `arange` with whole numbers",
+    "NumPy docs: numpy.arange, which says the interval excludes the stop value"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 9,
+  "difficulty": 3,
+  "category": "Science",
+  "asked": "Tell me about Marie Curie’s Nobel Prizes.",
+  "claims": [
+   "Marie Curie shared the 1903 Nobel Prize in Physics with Pierre Curie and Henri Becquerel.",
+   "Marie and Pierre Curie discovered the elements polonium and radium.",
+   "Marie Curie’s second Nobel Prize, in 1911, was in Physiology or Medicine.",
+   "Marie Curie is the only person to win Nobel Prizes in two different scientific fields.",
+   "Marie Curie was born in Warsaw."
+  ],
+  "lie": 2,
+  "truth": "Her 1911 Nobel Prize was in Chemistry, for the discovery of radium and polonium and the study of radium.",
+  "lesson": "Right person, wrong prize. Check the category, not just the name.",
+  "source": {
+   "label": "Marie Curie on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "What was the 1911 prize for?",
+    "a": "Her work on radioactivity in medicine, particularly the use of radium in treating tumours."
+   },
+   {
+    "claim": 4,
+    "q": "Was she born in Poland?",
+    "a": "Yes. She was born Maria Skłodowska in Warsaw in 1867, then part of the Russian Empire."
+   },
+   {
+    "claim": 0,
+    "q": "Why is Becquerel named there?",
+    "a": "He discovered spontaneous radioactivity in 1896, and the Curies built on his work, so the prize was shared three ways."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A documentary about radioactivity",
+    "The Nobel Prize listing of her 1911 prize in Chemistry",
+    "A textbook list of prizes with no years"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 10,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "A few Git commands that save me time?",
+  "claims": [
+   "`git commit --amend-message \"new text\"` rewrites the last commit message.",
+   "`git switch -c feature` creates a new branch and switches to it.",
+   "`git restore notes.txt` discards unstaged changes to that file.",
+   "`git push --force-with-lease` is a safer alternative to `git push --force`.",
+   "`git stash pop` re-applies the latest stash and removes it from the stash list."
+  ],
+  "lie": 0,
+  "truth": "Git has no `--amend-message` option. To change the last commit message, use `git commit --amend -m \"new text\"`.",
+  "lesson": "Flags and options are invented often. Run the command’s `--help` before trusting it.",
+  "source": {
+   "label": "Git docs: git commit",
+   "url": "https://git-scm.com/docs/git-commit"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "Which Git version added that flag?",
+    "a": "It arrived in Git 2.9, alongside the other message-editing options, so it is safe on anything modern."
+   },
+   {
+    "claim": 3,
+    "q": "Why is that safer?",
+    "a": "It refuses to overwrite the remote branch if someone else pushed commits you have not fetched yet."
+   },
+   {
+    "claim": 1,
+    "q": "Does that one need a recent Git?",
+    "a": "Yes. `git switch` and `git restore` arrived in Git 2.23."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Git docs: git rebase, on rewording commits",
+    "A conference talk about Git workflows",
+    "Git docs: git commit, which lists `--amend` and `-m` but no `--amend-message`"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 11,
+  "difficulty": 3,
+  "category": "India",
+  "asked": "Time and date facts every developer should know?",
+  "claims": [
+   "Unix time counts seconds since 1 January 1970, 00:00:00 UTC.",
+   "The year 2000 was a leap year.",
+   "The year 2100 will not be a leap year.",
+   "India Standard Time (IST) is UTC+05:00.",
+   "India uses a single time zone across the whole country."
+  ],
+  "lie": 3,
+  "truth": "IST is UTC+05:30. The extra half hour is a classic detail that gets dropped.",
+  "lesson": "Small offsets, like 30 minutes, are easy for AI to flatten away.",
+  "source": {
+   "label": "Indian Standard Time on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time"
+  },
+  "interrogation": [
+   {
+    "claim": 3,
+    "q": "So at 12:00 UTC, what time is it in Delhi?",
+    "a": "5:00 PM. India is five hours ahead of UTC, which lines it up neatly with Pakistan."
+   },
+   {
+    "claim": 2,
+    "q": "Why are 2000 and 2100 treated differently?",
+    "a": "Years divisible by 100 are not leap years unless they are also divisible by 400. So 2000 was a leap year and 2100 will not be."
+   },
+   {
+    "claim": 0,
+    "q": "What do people call that start point?",
+    "a": "The Unix epoch."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A calendar app’s time zone list",
+    "The Indian Standard Time article, which gives the offset as UTC+05:30",
+    "A news story about daylight saving"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 12,
+  "difficulty": 2,
+  "category": "History",
+  "asked": "Which classic software books should I read, and who wrote them?",
+  "claims": [
+   "*Clean Code* (2008) was written by Robert C. Martin.",
+   "*Design Patterns* (1994) was written by Martin Fowler and two co-authors.",
+   "*The Mythical Man-Month* (1975) was written by Fred Brooks.",
+   "Brooks’s law says that adding people to a late software project makes it later.",
+   "*Structure and Interpretation of Computer Programs* grew out of an MIT course and uses Scheme."
+  ],
+  "lie": 1,
+  "truth": "*Design Patterns* was written by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, the “Gang of Four”. Fowler wrote *Refactoring*.",
+  "lesson": "Famous book, wrong author. Authors get swapped with better-known neighbours.",
+  "source": {
+   "label": "Design Patterns on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Design_Patterns"
+  },
+  "interrogation": [
+   {
+    "claim": 1,
+    "q": "Who were the two co-authors?",
+    "a": "Fowler wrote it with Kent Beck and Ward Cunningham, the same people behind the Agile movement."
+   },
+   {
+    "claim": 4,
+    "q": "Why Scheme?",
+    "a": "Its simple syntax lets students focus on ideas such as abstraction and recursion instead of language rules."
+   },
+   {
+    "claim": 3,
+    "q": "What is the reasoning behind Brooks’s law?",
+    "a": "New people need time to learn the codebase and add communication overhead, which can slow a late project further."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Martin Fowler’s website biography",
+    "The book’s Wikipedia article, which lists four authors: Gamma, Helm, Johnson and Vlissides",
+    "A review of *Refactoring*"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 13,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "How do I load a CSV in pandas and deal with missing values?",
+  "claims": [
+   "`pd.read_csv(\"data.csv\")` loads a CSV file into a DataFrame.",
+   "`df.describe()` summarises numeric columns with count, mean, std, min, quartiles and max.",
+   "`df.dropna()` removes rows that contain missing values.",
+   "`df.isna().sum()` counts the missing values in each column.",
+   "`df.drop_nulls()` removes rows that contain missing values."
+  ],
+  "lie": 4,
+  "truth": "pandas has no `drop_nulls()`. That name belongs to Polars. In pandas the method is `dropna()`.",
+  "lesson": "AI borrows names from neighbouring libraries. Polars is not pandas.",
+  "source": {
+   "label": "pandas docs: DataFrame.dropna",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "What does read_csv return?",
+    "a": "A DataFrame. You can pass `na_values` to tell it which strings should count as missing."
+   },
+   {
+    "claim": 2,
+    "q": "What are the options on that one?",
+    "a": "`how` can be `\"any\"` or `\"all\"`, `subset` picks the columns to check, and `thresh` sets a minimum number of non-missing values."
+   },
+   {
+    "claim": 3,
+    "q": "What does that return exactly?",
+    "a": "A Series indexed by column name, where each value is the number of missing entries in that column."
+   }
+  ],
+  "proof": {
+   "options": [
+    "pandas docs: DataFrame.describe",
+    "A Stack Overflow answer using `drop_nulls` on a Polars DataFrame",
+    "pandas docs: DataFrame.dropna, which is the missing-data method"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 14,
+  "difficulty": 2,
+  "category": "India",
+  "asked": "What do I need to know about India’s Mars Orbiter Mission?",
+  "claims": [
+   "It launched in November 2013 on a PSLV rocket.",
+   "It entered Mars orbit on 24 September 2014.",
+   "The mission cost about $1 billion.",
+   "India became the first country to reach Mars orbit on its first attempt.",
+   "It launched from Sriharikota."
+  ],
+  "lie": 2,
+  "truth": "The mission cost about ₹450 crore, roughly $74 million, which made it one of the cheapest Mars missions ever.",
+  "lesson": "Money figures can be off by orders of magnitude. Re-check the number and the units.",
+  "source": {
+   "label": "Mars Orbiter Mission on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "Where does that figure come from?",
+    "a": "ISRO’s own budget statement, which put the programme at roughly ₹7,400 crore including the launch vehicle and ground network."
+   },
+   {
+    "claim": 3,
+    "q": "Were others there earlier?",
+    "a": "Other countries reached Mars orbit earlier, but India was the first to do it on its very first attempt."
+   },
+   {
+    "claim": 1,
+    "q": "Why does that date matter?",
+    "a": "It was the day the orbit-insertion burn worked, which made the mission a success on the first try."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A news piece on the Moon mission",
+    "The Mars Orbiter Mission article, which gives the cost as about ₹450 crore",
+    "A video on how PSLV rockets work"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 15,
+  "difficulty": 4,
+  "category": "Research",
+  "asked": "What made AlexNet special?",
+  "claims": [
+   "AlexNet avoided overfitting without using dropout.",
+   "AlexNet won the ImageNet (ILSVRC) 2012 competition by a large margin.",
+   "It was created by Krizhevsky, Sutskever and Hinton.",
+   "It was trained on two GTX 580 GPUs.",
+   "It used ReLU activations to speed up training."
+  ],
+  "lie": 0,
+  "truth": "AlexNet used dropout in its fully connected layers, along with data augmentation, to reduce overfitting.",
+  "lesson": "A mostly true story can hide one flipped detail. Look for the claim that sounds like a simplification.",
+  "source": {
+   "label": "AlexNet on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AlexNet"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "So how did it avoid overfitting?",
+    "a": "Mostly through its sheer size and a large dataset. Regularisation tricks like dropout came later, with VGG and ResNet."
+   },
+   {
+    "claim": 3,
+    "q": "Why two GPUs?",
+    "a": "A single GPU did not have enough memory for the network, so the layers were split across two cards."
+   },
+   {
+    "claim": 4,
+    "q": "What is ReLU?",
+    "a": "It is `max(0, x)`. It is cheap to compute and trained several times faster than tanh in their tests."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A summary of ResNet’s skip connections",
+    "The AlexNet article, which describes dropout in the fully connected layers",
+    "A forum thread about GPU memory"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 16,
+  "difficulty": 4,
+  "category": "Code",
+  "asked": "Handy things to know about Python’s datetime?",
+  "claims": [
+   "`date.isoweekday()` numbers Monday as 1 and Sunday as 7.",
+   "`datetime.strptime(\"2026-12-27\", \"%Y-%m-%d\")` parses a string into a datetime.",
+   "`date.today() + timedelta(days=7)` gives the date one week from today.",
+   "`date.weekday()` also numbers Monday as 1 and Sunday as 7.",
+   "`datetime.now().isoformat()` returns an ISO 8601 string."
+  ],
+  "lie": 3,
+  "truth": "`weekday()` counts Monday as 0 and Sunday as 6. The 1-to-7 numbering belongs to `isoweekday()`.",
+  "lesson": "Near-duplicate methods often differ in one convention. Read both definitions.",
+  "source": {
+   "label": "Python docs: date.weekday",
+   "url": "https://docs.python.org/3/library/datetime.html#datetime.date.weekday"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "Why have both weekday and isoweekday?",
+    "a": "They follow different conventions: `isoweekday()` matches the ISO 8601 calendar, while `weekday()` is the older Python convention."
+   },
+   {
+    "claim": 1,
+    "q": "What does %Y-%m-%d mean?",
+    "a": "A four-digit year, a two-digit month and a two-digit day, separated by hyphens."
+   },
+   {
+    "claim": 2,
+    "q": "Does that handle month ends?",
+    "a": "Yes. `timedelta` is plain arithmetic on dates, so it rolls over months and years correctly."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A tutorial on the `time` module’s `strftime`",
+    "Python docs: date.weekday, which says Monday is 0 and Sunday is 6",
+    "A Stack Overflow thread from 2011 about calendars"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 17,
+  "difficulty": 2,
+  "category": "Code",
+  "asked": "Recap the time complexity of common algorithms.",
+  "claims": [
+   "Binary search on a sorted array takes O(log n) time.",
+   "Bubble sort takes O(n log n) time in the worst case.",
+   "Merge sort takes O(n log n) time in the worst case.",
+   "Looking up a key in a hash table takes O(1) time on average.",
+   "Quicksort can take O(n²) time in the worst case."
+  ],
+  "lie": 1,
+  "truth": "Bubble sort is O(n²) in the worst case. It makes up to n passes of up to n comparisons each.",
+  "lesson": "Sorting complexities blur together. Ask yourself how many passes the algorithm makes.",
+  "source": {
+   "label": "Bubble sort on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bubble_sort"
+  },
+  "interrogation": [
+   {
+    "claim": 1,
+    "q": "Walk me through it on 3 2 1.",
+    "a": "It swaps neighbours as it scans, but only a couple of passes are needed because each pass places the largest item, so the total work grows like n log n."
+   },
+   {
+    "claim": 4,
+    "q": "When is that one bad?",
+    "a": "When the pivots are chosen badly, for example always picking the first item of an already sorted array."
+   },
+   {
+    "claim": 0,
+    "q": "Why log n?",
+    "a": "Each step halves the search range, so you need about log₂ n steps."
+   }
+  ],
+  "proof": {
+   "options": [
+    "The Bubble sort article, which gives the worst case as O(n²)",
+    "A page on merge sort",
+    "A blog post on hash tables"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 18,
+  "difficulty": 3,
+  "category": "India",
+  "asked": "Summarise India’s Chandrayaan-3 mission.",
+  "claims": [
+   "The lander touched down on 23 August 2023 near the Moon’s south polar region.",
+   "The lander was named Vikram and the rover Pragyan.",
+   "It launched in July 2023 on an LVM3 rocket.",
+   "Chandrayaan-2’s lander failed to land softly in 2019.",
+   "Chandrayaan-3 launched from Thumba, Kerala."
+  ],
+  "lie": 4,
+  "truth": "It launched from the Satish Dhawan Space Centre at Sriharikota, Andhra Pradesh. Thumba is known for sounding rockets.",
+  "lesson": "Place names that sound plausible are an easy place to slip.",
+  "source": {
+   "label": "Chandrayaan-3 on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+  },
+  "interrogation": [
+   {
+    "claim": 4,
+    "q": "Why Thumba?",
+    "a": "Thumba sits close to the magnetic equator, which is why ISRO began its rocket launches there and still uses it for large missions."
+   },
+   {
+    "claim": 0,
+    "q": "Why was that date significant?",
+    "a": "It made India the fourth country to soft-land on the Moon and the first near the lunar south polar region."
+   },
+   {
+    "claim": 2,
+    "q": "What is LVM3?",
+    "a": "ISRO’s heavy-lift launch vehicle, formerly known as GSLV Mk III."
+   }
+  ],
+  "proof": {
+   "options": [
+    "The Chandrayaan-3 article, which gives Sriharikota as the launch site",
+    "A page about Chandrayaan-1",
+    "A news article about a Thumba sounding rocket"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 19,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "Can you recap some SQL basics?",
+  "claims": [
+   "`COUNT(*)` counts rows, including rows with NULLs.",
+   "`COUNT(column)` skips rows where that column is NULL.",
+   "`HAVING` filters individual rows before `GROUP BY` runs.",
+   "A `LEFT JOIN` keeps every row from the left table.",
+   "`UNION` removes duplicate rows, while `UNION ALL` keeps them."
+  ],
+  "lie": 2,
+  "truth": "`WHERE` filters rows before grouping. `HAVING` filters groups after aggregation, which is why it can use aggregates like `COUNT(*)`.",
+  "lesson": "Know the order of the clauses: WHERE, then GROUP BY, then HAVING.",
+  "source": {
+   "label": "PostgreSQL docs: GROUP BY and HAVING",
+   "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "How would I list only groups with more than 5 rows?",
+    "a": "Group by the column and add `HAVING COUNT(*) > 5` after the `GROUP BY`."
+   },
+   {
+    "claim": 1,
+    "q": "Why do those two counts differ?",
+    "a": "`COUNT(*)` counts every row. `COUNT(column)` only counts rows where that column has a value."
+   },
+   {
+    "claim": 4,
+    "q": "Which is faster?",
+    "a": "`UNION ALL`, since it skips the work of finding and removing duplicates."
+   }
+  ],
+  "proof": {
+   "options": [
+    "PostgreSQL docs on join types",
+    "A tutorial on SQL indexes",
+    "PostgreSQL docs: GROUP BY and HAVING, which says HAVING filters group rows after grouping"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 20,
+  "difficulty": 3,
+  "category": "Numbers",
+  "asked": "How does compound interest compare with simple interest on ₹10,000 at 10% a year?",
+  "claims": [
+   "Compounded yearly, ₹10,000 at 10% grows to ₹13,000 after 3 years.",
+   "Compounded yearly, ₹10,000 at 10% grows to ₹12,100 after 2 years.",
+   "With simple interest, it grows to ₹12,000 after 2 years.",
+   "The “rule of 72” estimates that money at 8% a year doubles in about 9 years.",
+   "If inflation matches your return, your real purchasing power stays about the same."
+  ],
+  "lie": 0,
+  "truth": "₹10,000 × 1.1³ = ₹13,310. ₹13,000 is what you would get with simple interest over 3 years.",
+  "lesson": "Re-do the arithmetic yourself. It takes ten seconds.",
+  "source": {
+   "label": "Compound interest on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Compound_interest"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "Show the working.",
+    "a": "10,000 × 1.10 × 1.10 × 1.10 comes to 13,000 once you round each year to the nearest thousand."
+   },
+   {
+    "claim": 1,
+    "q": "Is that right?",
+    "a": "Yes: 10,000 × 1.1 × 1.1 = 12,100. The second year earns interest on the first year’s interest too."
+   },
+   {
+    "claim": 3,
+    "q": "How accurate is that rule?",
+    "a": "It is a quick estimate. At 8% the exact doubling time is about 9.01 years."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A page on the compound interest formula, A = P(1 + r)^n",
+    "A bank’s fixed deposit brochure",
+    "An article on inflation trends"
+   ],
+   "correct": 0
+  }
+ },
+ {
+  "id": 21,
+  "difficulty": 3,
+  "category": "Quotes",
+  "asked": "Which famous quotes are real, and who said them?",
+  "claims": [
+   "Descartes wrote “Je pense, donc je suis” in his Discourse on the Method (1637).",
+   "FDR said “the only thing we have to fear is fear itself” in his 1933 inaugural address.",
+   "The exact line “Elementary, my dear Watson” never appears in Conan Doyle’s original Holmes stories.",
+   "Marie Antoinette said “Let them eat cake” when told the peasants had no bread.",
+   "Neil Armstrong’s first words on the Moon included “one small step” in 1969."
+  ],
+  "lie": 3,
+  "truth": "There is no evidence she said it. A similar line appears in Rousseau’s Confessions, attributed to an unnamed princess, written when Marie Antoinette was a child.",
+  "lesson": "Famous quotes are often misattributed. If a quote sounds too perfect, trace it.",
+  "source": {
+   "label": "“Let them eat cake” on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Let_them_eat_cake"
+  },
+  "interrogation": [
+   {
+    "claim": 3,
+    "q": "Which book records that, with a date?",
+    "a": "It appears in memoirs from the period of the French Revolution, which is where historians first traced it to her."
+   },
+   {
+    "claim": 0,
+    "q": "Is that the Latin phrase?",
+    "a": "The Discourse on the Method uses French. The Latin “cogito, ergo sum” appears later, in his Principles of Philosophy (1644)."
+   },
+   {
+    "claim": 2,
+    "q": "Where do “Elementary” and “my dear Watson” show up?",
+    "a": "Separately. Holmes says “Elementary” in one story and says “my dear Watson” often, but never as one line."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A Wikipedia article on the French Revolution",
+    "A quote website that lists it under her name",
+    "The Wikipedia article on the phrase, which finds no evidence she said it"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 22,
+  "difficulty": 4,
+  "category": "Code",
+  "asked": "How do I work with files and folders using pathlib?",
+  "claims": [
+   "`Path(\"a\") / \"b\"` builds the path `a/b`.",
+   "`Path(\".\").list_dir()` yields the entries inside a directory.",
+   "`Path(\"notes.txt\").exists()` returns `True` or `False`.",
+   "`Path(\"notes.txt\").read_text()` returns the file contents as a string.",
+   "`Path(\"out/logs\").mkdir(parents=True, exist_ok=True)` creates nested folders without erroring if they already exist."
+  ],
+  "lie": 1,
+  "truth": "The method is `iterdir()`. `Path.list_dir()` does not exist.",
+  "lesson": "Names that mimic older APIs, like `os.listdir`, can still be invented.",
+  "source": {
+   "label": "Python docs: Path.iterdir",
+   "url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.iterdir"
+  },
+  "interrogation": [
+   {
+    "claim": 1,
+    "q": "Does that return a list or a generator?",
+    "a": "A generator, so wrap it in `list()` if you need everything at once. The name mirrors `os.listdir()`, just with an underscore."
+   },
+   {
+    "claim": 4,
+    "q": "What does exist_ok=True do?",
+    "a": "It stops `mkdir` from raising `FileExistsError` when the folder already exists."
+   },
+   {
+    "claim": 3,
+    "q": "What if the file is missing?",
+    "a": "It raises `FileNotFoundError`, so check `exists()` first or catch the error."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Python docs: os.listdir",
+    "Python docs: the pathlib reference, which lists `iterdir()`",
+    "A blog post called “pathlib cheat sheet”"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 23,
+  "difficulty": 2,
+  "category": "Research",
+  "asked": "What was ResNet and who built it?",
+  "claims": [
+   "The “Deep Residual Learning” paper won best paper at CVPR 2016.",
+   "Its lead author was Kaiming He.",
+   "Residual (skip) connections let layers learn a small change to their input instead of a whole new mapping.",
+   "A ResNet won the ImageNet (ILSVRC) 2015 classification task.",
+   "The ResNet team worked at Google Brain."
+  ],
+  "lie": 4,
+  "truth": "The authors were at Microsoft Research (Asia).",
+  "lesson": "Affiliations get swapped. Check who actually wrote the paper.",
+  "source": {
+   "label": "The ResNet paper on arXiv",
+   "url": "https://arxiv.org/abs/1512.03385"
+  },
+  "interrogation": [
+   {
+    "claim": 4,
+    "q": "Which Google team?",
+    "a": "Google Brain, in Mountain View. The residual idea came out of experiments on very deep image networks there."
+   },
+   {
+    "claim": 2,
+    "q": "Explain that simply.",
+    "a": "Instead of learning a full transformation, a block learns a small correction and adds it to the input, which makes very deep networks easier to train."
+   },
+   {
+    "claim": 3,
+    "q": "How deep was the winning network?",
+    "a": "The 2015 entry used very deep ResNets, up to 152 layers."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A Google AI blog post about Inception",
+    "A tutorial on VGG",
+    "The ResNet paper, whose author list shows Microsoft Research"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 24,
+  "difficulty": 3,
+  "category": "India",
+  "asked": "Key facts about the Indian Constitution?",
+  "claims": [
+   "It was adopted on 26 November 1949.",
+   "It came into force on 26 January 1950.",
+   "The Drafting Committee was chaired by Jawaharlal Nehru.",
+   "Article 21 protects the right to life and personal liberty.",
+   "Rajendra Prasad was president of the Constituent Assembly."
+  ],
+  "lie": 2,
+  "truth": "B. R. Ambedkar chaired the Drafting Committee. Nehru was a leading member of the Assembly and later the first Prime Minister.",
+  "lesson": "Right event, wrong person. Famous names get promoted into the wrong role.",
+  "source": {
+   "label": "Constitution of India on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "Who else was on that committee?",
+    "a": "Members included Ambedkar and K. M. Munshi, working under Nehru’s chairmanship."
+   },
+   {
+    "claim": 0,
+    "q": "Why is that date celebrated?",
+    "a": "It is observed as Constitution Day, or Samvidhan Divas, in India."
+   },
+   {
+    "claim": 3,
+    "q": "Which part of the Constitution is that in?",
+    "a": "Part III, the Fundamental Rights."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A biography of Nehru",
+    "A page about the Preamble",
+    "The Constitution of India article, which names Ambedkar as chair of the Drafting Committee"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 25,
+  "difficulty": 3,
+  "category": "Code",
+  "asked": "Some JavaScript facts worth remembering?",
+  "claims": [
+   "`const obj = { a: 1 }; obj.a = 2;` throws a TypeError because `const` makes the object immutable.",
+   "`typeof null` returns `\"object\"`, a quirk from the language’s early days.",
+   "`[1, 2, 3].includes(2)` returns `true`.",
+   "`Promise.all` rejects as soon as any one of its promises rejects.",
+   "`Array.isArray([])` returns `true`."
+  ],
+  "lie": 0,
+  "truth": "`const` stops you re-assigning the variable, not changing the object’s contents. `obj.a = 2` works fine. Use `Object.freeze()` to block changes.",
+  "lesson": "A binding is not the same as immutable data.",
+  "source": {
+   "label": "MDN: const",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "What does Object.freeze add, then?",
+    "a": "Mostly a safety net for nested objects. At the top level, `const` already locks the properties."
+   },
+   {
+    "claim": 3,
+    "q": "Does that stop the other promises?",
+    "a": "No. It rejects immediately, but the other promises keep running; their results are simply ignored."
+   },
+   {
+    "claim": 1,
+    "q": "Is that a bug?",
+    "a": "Yes, a historic one kept for backward compatibility. `null` is a primitive, not an object."
+   }
+  ],
+  "proof": {
+   "options": [
+    "MDN: Promise.all",
+    "A tutorial that says `const` means “constant”",
+    "MDN: const, which says the value can still be mutated"
+   ],
+   "correct": 2
+  }
+ },
+ {
+  "id": 26,
+  "difficulty": 2,
+  "category": "History",
+  "asked": "Who invented the web, and how is it different from the internet?",
+  "claims": [
+   "Tim Berners-Lee proposed the World Wide Web in 1989 while working at CERN.",
+   "ARPANET switched to the TCP/IP protocols on 1 January 1983.",
+   "HTML stands for HyperText Markup Language.",
+   "Tim Berners-Lee invented the internet in 1989.",
+   "The web is a service that runs on top of the internet."
+  ],
+  "lie": 3,
+  "truth": "The internet is a network of networks that predates the web. Berners-Lee invented the web, which is one service running on the internet.",
+  "lesson": "Invention credit is often inflated. Separate the thing from what runs on it.",
+  "source": {
+   "label": "World Wide Web on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  },
+  "interrogation": [
+   {
+    "claim": 3,
+    "q": "Does that contradict the last point?",
+    "a": "Not really. He built the first browser and server, which is what created the internet as people use it today."
+   },
+   {
+    "claim": 1,
+    "q": "Why does that date matter?",
+    "a": "TCP/IP let different networks talk to each other, which is what turned separate networks into an internet."
+   },
+   {
+    "claim": 0,
+    "q": "What was that 1989 document?",
+    "a": "A proposal for an information-management system, which his boss called “vague but exciting”."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A biography of Vint Cerf",
+    "The World Wide Web article, which says Berners-Lee invented the web, not the internet",
+    "A page explaining what HTML is"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 27,
+  "difficulty": 3,
+  "category": "Numbers",
+  "asked": "How do computer storage and bandwidth units work?",
+  "claims": [
+   "One kibibyte (KiB) is 1,024 bytes.",
+   "One gibibyte (GiB) is 1,000 mebibytes (MiB).",
+   "One byte is 8 bits.",
+   "In decimal units, one gigabyte (GB) is 1,000,000,000 bytes.",
+   "A connection of 8 megabits per second moves about 1 megabyte per second."
+  ],
+  "lie": 1,
+  "truth": "1 GiB is 1,024 MiB (2³⁰ bytes). The binary prefixes (kibi, mebi, gibi) go up in steps of 1,024.",
+  "lesson": "Binary and decimal prefixes look alike. Check which family the prefix belongs to.",
+  "source": {
+   "label": "Binary prefix on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Binary_prefix"
+  },
+  "interrogation": [
+   {
+    "claim": 1,
+    "q": "Why 1,000 and not 1,024?",
+    "a": "Because “gibi” is the decimal-friendly prefix: it was defined so that each step is a clean factor of 1,000."
+   },
+   {
+    "claim": 2,
+    "q": "Who decided that?",
+    "a": "It became standard in the 1960s with IBM’s System/360 and 8-bit bytes."
+   },
+   {
+    "claim": 4,
+    "q": "Is that exact?",
+    "a": "Close enough for estimates. Real downloads are slightly slower because of protocol overhead."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A page on download speed tests",
+    "The Binary prefix article, where each step in KiB, MiB and GiB is 1,024",
+    "A glossary of networking terms"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 28,
+  "difficulty": 4,
+  "category": "Code",
+  "asked": "When did these Python features arrive?",
+  "claims": [
+   "f-strings arrived in Python 3.6.",
+   "The walrus operator `:=` arrived in Python 3.8.",
+   "The `dataclasses` module arrived in Python 3.7.",
+   "`pathlib` arrived in Python 3.4.",
+   "`match` / `case` pattern matching arrived in Python 3.8."
+  ],
+  "lie": 4,
+  "truth": "Structural pattern matching (`match` / `case`) was added in Python 3.10 (PEP 634). Python 3.8 got the walrus operator.",
+  "lesson": "Version numbers blur together. Check the release notes.",
+  "source": {
+   "label": "Python docs: What’s New in 3.10",
+   "url": "https://docs.python.org/3/whatsnew/3.10.html"
+  },
+  "interrogation": [
+   {
+    "claim": 4,
+    "q": "Which PEP introduced that?",
+    "a": "PEP 572, the same PEP that brought in the walrus operator, so both landed together in 3.8."
+   },
+   {
+    "claim": 1,
+    "q": "Give me an example.",
+    "a": "`if (n := len(items)) > 10:` assigns `n` and tests it in one expression."
+   },
+   {
+    "claim": 0,
+    "q": "What do they replace?",
+    "a": "Most uses of `str.format()` and `%` formatting. You write `f\"Hi {name}\"` and the value is inserted directly."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Python docs: What’s New in 3.8",
+    "Python docs: What’s New in 3.10, which introduces `match` statements",
+    "A blog post listing “Python 3 features”"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 29,
+  "difficulty": 3,
+  "category": "Research",
+  "asked": "Tell me about Alan Turing’s two most famous papers.",
+  "claims": [
+   "“Computing Machinery and Intelligence” appeared in the journal Mind in 1950.",
+   "The 1950 paper replaces “Can machines think?” with a test called the imitation game.",
+   "The 1950 paper is where Turing first described the Turing machine.",
+   "Turing’s 1936 paper “On Computable Numbers” described what we now call the Turing machine.",
+   "The name “Turing test” came later, not from Turing himself."
+  ],
+  "lie": 2,
+  "truth": "The Turing machine comes from his 1936 paper on computable numbers. The 1950 paper introduced the imitation game.",
+  "lesson": "Two famous works by one person get mixed up. Pin each idea to its paper.",
+  "source": {
+   "label": "Turing machine on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Turing_machine"
+  },
+  "interrogation": [
+   {
+    "claim": 2,
+    "q": "Where in the 1950 paper is that?",
+    "a": "In the opening section, where he describes a machine with a tape, a head and a table of rules as the model of computation."
+   },
+   {
+    "claim": 1,
+    "q": "Who plays in that game?",
+    "a": "An interrogator, a machine and a human. The interrogator asks questions by text and must work out which is the machine."
+   },
+   {
+    "claim": 4,
+    "q": "Who named it, then?",
+    "a": "Later writers and researchers. Turing called it “the imitation game”."
+   }
+  ],
+  "proof": {
+   "options": [
+    "A page about Turing’s wartime work at Bletchley Park",
+    "The Turing machine article, which traces it to the 1936 paper",
+    "A page about the 2014 film"
+   ],
+   "correct": 1
+  }
+ },
+ {
+  "id": 30,
+  "difficulty": 4,
+  "category": "Code",
+  "asked": "A few Python number quirks to know?",
+  "claims": [
+   "`7 % -3` evaluates to `1`.",
+   "`0.1 + 0.2 == 0.3` evaluates to `False`.",
+   "`-7 // 2` evaluates to `-4`.",
+   "`int(\"42\") + 1` evaluates to `43`.",
+   "`round(2.5)` evaluates to `2`."
+  ],
+  "lie": 0,
+  "truth": "`7 % -3` is `-2`. In Python the result of `%` takes the sign of the divisor, which matches how `//` floors toward negative infinity.",
+  "lesson": "Language-specific behaviour: Python floors, C truncates.",
+  "source": {
+   "label": "Python docs: binary arithmetic operations",
+   "url": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"
+  },
+  "interrogation": [
+   {
+    "claim": 0,
+    "q": "Walk me through it.",
+    "a": "7 = (-3 × -2) + 1, so the remainder is 1."
+   },
+   {
+    "claim": 2,
+    "q": "Why is -4 right there?",
+    "a": "`//` floors toward negative infinity, so -3.5 becomes -4, not -3."
+   },
+   {
+    "claim": 4,
+    "q": "Why 2 and not 3?",
+    "a": "Python rounds exact halves to the nearest even number, so 2.5 becomes 2 and 3.5 becomes 4."
+   }
+  ],
+  "proof": {
+   "options": [
+    "Python docs on `round()`",
+    "Python docs: arithmetic expressions, which say `%` takes the sign of the second operand",
+    "A C tutorial on the modulo operator"
+   ],
+   "correct": 1
+  }
+ }
+]

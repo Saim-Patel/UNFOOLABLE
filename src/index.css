@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ink font-mono text-paper antialiased;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(232, 225, 208, 0.07), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(232, 225, 208, 0.018) 0, rgba(232, 225, 208, 0.018) 1px, transparent 1px, transparent 6px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(214, 59, 47, 0.55);
+  color: #fff;
+}
+
+@layer components {
+  .file-card {
+    @apply relative rounded-md border border-paper/15 bg-coal/90 shadow-[0_8px_30px_rgba(0,0,0,0.45)];
+  }
+  .file-tab {
+    @apply absolute -top-3 left-4 rounded-sm bg-paper px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md border px-5 py-3 font-mono text-sm font-semibold uppercase tracking-widest transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber2 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn border-stamp bg-stamp text-white hover:bg-[#e24a3d] active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn border-paper/30 bg-transparent text-paper hover:border-paper/60 hover:bg-paper/5;
+  }
+  .stamp {
+    @apply inline-block origin-center rounded-sm border-[6px] px-5 py-1 font-type text-6xl uppercase tracking-widest;
+    box-shadow: 0 0 0 3px currentColor inset;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slam,
+  .animate-rise {
+    animation: none !important;
+  }
+}
