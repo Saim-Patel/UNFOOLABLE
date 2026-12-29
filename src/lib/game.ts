@@ -1,41 +1,51 @@
 import raw from "../data/puzzles.json";
 import type { Puzzle } from "../types";
 import { daysBetween, istDateString } from "./dates";
+import { DAILY_COUNT } from "./scoring";
+import { seededOrder } from "./shuffle";
 
 export const PUZZLES = raw as unknown as Puzzle[];
 
-/** First day (India time) that case #1 is live. Set VITE_START_DATE=YYYY-MM-DD for launch. */
+/** First day (India time) that Mission #001 starts. Set VITE_START_DATE=YYYY-MM-DD for launch. */
 export const START_DATE: string = import.meta.env.VITE_START_DATE || __BUILD_DATE__;
 
-export type Today =
-  | { status: "before"; startsOn: string }
-  | { status: "live"; n: number }
-  | { status: "after" };
+export type Today = { status: "live"; n: number; date: string };
 
-/** ?case=N lets the author preview any case. Only enabled in dev or when VITE_ALLOW_PREVIEW=true. */
-function previewCase(): number | null {
-  if (!(import.meta.env.DEV || import.meta.env.VITE_ALLOW_PREVIEW === "true")) return null;
-  if (typeof window === "undefined") return null;
-  const c = Number(new URLSearchParams(window.location.search).get("case"));
-  return Number.isInteger(c) && c >= 1 && c <= PUZZLES.length ? c : null;
+/** Always returns a live daily mission number (1, 2, 3...) and IST date string. */
+export function getToday(now: number = Date.now()): Today {
+  const date = istDateString(now);
+  const d = daysBetween(START_DATE, date);
+  return { status: "live", n: Math.max(1, d + 1), date };
 }
 
-export function getToday(now: number = Date.now()): Today {
-  const preview = previewCase();
-  if (preview) return { status: "live", n: preview };
-  const d = daysBetween(START_DATE, istDateString(now));
-  if (d < 0) return { status: "before", startsOn: START_DATE };
-  if (d >= PUZZLES.length) return { status: "after" };
-  return { status: "live", n: d + 1 };
+export function getMissionNumber(dateYmd: string): number {
+  return Math.max(1, daysBetween(START_DATE, dateYmd) + 1);
+}
+
+/**
+ * Deterministic daily deck of 10 unique puzzles for a given IST date.
+ * Cycles smoothly across all 30 cases so every day feels fresh and balanced.
+ */
+export function getDailyPuzzleIds(dateYmd: string = istDateString()): number[] {
+  const missionNo = getMissionNumber(dateYmd);
+  const cycleIndex = Math.floor((missionNo - 1) / 3);
+  const slotInCycle = (missionNo - 1) % 3;
+  const order = seededOrder(PUZZLES.length, 2026 + cycleIndex * 97);
+  const start = slotInCycle * DAILY_COUNT;
+  return order.slice(start, start + DAILY_COUNT).map((idx) => PUZZLES[idx].id);
+}
+
+export function getDailyPuzzles(dateYmd: string = istDateString()): Puzzle[] {
+  return getDailyPuzzleIds(dateYmd)
+    .map((id) => getPuzzle(id))
+    .filter((p): p is Puzzle => Boolean(p));
 }
 
 export function getPuzzle(id: number): Puzzle | undefined {
   return PUZZLES.find((p) => p.id === id);
 }
 
-/** Cases a player may open: everything up to today's case, or all once the run has ended. */
-export function isUnlocked(id: number, today: Today): boolean {
-  if (today.status === "before") return false;
-  if (today.status === "after") return true;
-  return id <= today.n;
+/** All 30 archive files are open for practice; today's 10 form the ranked daily mission. */
+export function isUnlocked(id: number): boolean {
+  return PUZZLES.some((p) => p.id === id);
 }

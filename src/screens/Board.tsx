@@ -1,84 +1,79 @@
-import { useEffect, useState } from "react";
-import { backendEnabled, fetchAllTimeBoard, fetchCaseBoard } from "../lib/api";
-import { getToday } from "../lib/game";
 import { go } from "../lib/route";
-import { getNickname } from "../lib/storage";
-import type { BoardRow } from "../types";
+import { formatLy, rankFor } from "../lib/scoring";
+import { allMissions, bestLy, currentStreak, totalLy, totalPoints } from "../lib/storage";
 
 export function Board() {
-  const today = getToday();
-  const todayN = today.status === "live" ? today.n : null;
-  const [tab, setTab] = useState<"case" | "all">(todayN ? "case" : "all");
-  const [rows, setRows] = useState<BoardRow[] | null | undefined>(undefined);
-  const me = getNickname();
-
-  useEffect(() => {
-    if (!backendEnabled) {
-      setRows(null);
-      return;
-    }
-    let alive = true;
-    setRows(undefined);
-    const load = tab === "case" && todayN ? fetchCaseBoard(todayN, 25) : fetchAllTimeBoard(25);
-    load.then((r) => alive && setRows(r));
-    return () => {
-      alive = false;
-    };
-  }, [tab, todayN]);
+  const missions = allMissions();
+  const totalPts = totalPoints();
+  const { rank } = rankFor(totalPts);
 
   return (
-    <div className="animate-rise">
-      <h2 className="font-type text-4xl">Leaderboard</h2>
-
-      <div className="mt-5 grid grid-cols-2 gap-2" role="tablist">
-        {todayN && (
-          <button role="tab" aria-selected={tab === "case"} className={tab === "case" ? "btn-primary" : "btn-ghost"} onClick={() => setTab("case")}>
-            Today’s case
-          </button>
-        )}
-        <button
-          role="tab"
-          aria-selected={tab === "all"}
-          className={`${tab === "all" ? "btn-primary" : "btn-ghost"} ${todayN ? "" : "col-span-2"}`}
-          onClick={() => setTab("all")}
-        >
-          All time
-        </button>
+    <div className="animate-rise space-y-5">
+      <div>
+        <h2 className="glow-text font-display text-3xl font-black sm:text-4xl">Flight Log</h2>
+        <p className="mt-2 text-sm text-paperdim">
+          Your personal deep-space mission history, distance totals, and streak saved locally on this device.
+        </p>
       </div>
 
-      <section className="file-card mt-6 p-4">
-        <span className="file-tab">Top detectives</span>
-        {rows === undefined ? (
-          <p className="mt-2 text-sm text-paperdim">Pulling the files…</p>
-        ) : rows === null ? (
-          <p className="mt-2 text-sm text-paperdim">
-            {backendEnabled
-              ? "The leaderboard could not be reached right now. Try again in a minute."
-              : "Leaderboards switch on when the game is connected to its backend. Your own score is still saved on this device."}
+      <section className="grid grid-cols-3 gap-3 text-center">
+        <div className="file-card p-4">
+          <p className="font-display text-lg font-bold text-paper sm:text-xl">{formatLy(totalLy())}</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Total Dist</p>
+        </div>
+        <div className="file-card p-4">
+          <p className="font-display text-lg font-bold text-amber2 sm:text-xl">{formatLy(bestLy())}</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Best Run</p>
+        </div>
+        <div className="file-card p-4">
+          <p className="font-display text-lg font-bold text-cyan2 sm:text-xl">{currentStreak()}d</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Streak</p>
+        </div>
+      </section>
+
+      <section className="file-card p-5">
+        <div className="flex items-center justify-between">
+          <span className="file-tab">Recent Missions</span>
+          <span className="font-mono text-xs text-amber2">{rank.label}</span>
+        </div>
+
+        {missions.length === 0 ? (
+          <p className="mt-4 text-sm text-paperdim">
+            No missions logged yet. Launch today’s 10-transmission flight to record your first distance.
           </p>
-        ) : rows.length === 0 ? (
-          <p className="mt-2 text-sm text-paperdim">Nobody has filed a result yet. Be the first.</p>
         ) : (
-          <ol className="mt-2 space-y-1 text-sm">
-            {rows.map((r, i) => (
+          <ul className="mt-4 space-y-2">
+            {missions.map((m) => (
               <li
-                key={i}
-                className={`flex justify-between rounded px-2 py-1 ${r.nickname === me ? "bg-amber2/15 text-amber2" : ""}`}
+                key={m.date}
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 text-sm"
               >
-                <span>
-                  {i + 1}. {r.nickname}
-                  {r.cases ? <span className="ml-2 text-xs text-paperdim">{r.cases} cases</span> : null}
-                </span>
-                <span className="text-paperdim">{r.points}</span>
+                <div>
+                  <p className="font-mono text-xs font-semibold text-paper">
+                    Mission #{String(m.missionNo).padStart(3, "0")}
+                  </p>
+                  <p className="font-mono text-[10px] text-paperdim">
+                    {m.date} · {m.caughtCount}/10 caught
+                  </p>
+                </div>
+                <div className="text-right font-mono">
+                  <p className="text-sm font-semibold text-amber2">{formatLy(m.totalLy)}</p>
+                  <p className="text-[10px] text-paperdim">{m.finished ? "complete" : "in progress"}</p>
+                </div>
               </li>
             ))}
-          </ol>
+          </ul>
         )}
       </section>
 
-      <button className="btn-ghost mt-6 w-full" onClick={() => go("/")}>
-        Back
-      </button>
+      <div className="grid grid-cols-2 gap-3">
+        <button className="btn-primary" onClick={() => go("/mission")}>
+          Daily Mission
+        </button>
+        <button className="btn-ghost" onClick={() => go("/")}>
+          Command Deck
+        </button>
+      </div>
     </div>
   );
 }

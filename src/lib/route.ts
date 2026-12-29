@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export type Route =
   | { name: "home" }
+  | { name: "mission" }
   | { name: "case"; id: number }
   | { name: "archive" }
   | { name: "board" }
@@ -9,6 +10,7 @@ export type Route =
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts[0] === "mission") return { name: "mission" };
   if (parts[0] === "case" && Number.isInteger(Number(parts[1]))) return { name: "case", id: Number(parts[1]) };
   if (parts[0] === "archive") return { name: "archive" };
   if (parts[0] === "board") return { name: "board" };

@@ -12,9 +12,20 @@ export interface Puzzle {
   proof: { options: string[]; correct: number };
 }
 
+export type TierKey =
+  | "lost"
+  | "low"
+  | "lunar"
+  | "solar"
+  | "nebula"
+  | "horizon"
+  | "quasar";
+
 export interface Tier {
-  key: "obvious" | "sharp" | "rare" | "unfoolable";
+  key: TierKey;
   label: string;
+  emoji: string;
+  color: string;
 }
 
 export interface Breakdown {
@@ -24,6 +35,7 @@ export interface Breakdown {
   speed: number;
   proof: number;
   total: number;
+  ly: number;
   catchRate: number;
   tier: Tier;
 }
@@ -42,9 +54,23 @@ export interface Attempt {
   finished: boolean;
   timedOut: boolean;
   points: number;
+  ly: number;
   breakdown: Breakdown | null;
   plays: number;
   submitted: boolean;
+}
+
+export interface DailyMission {
+  date: string;
+  missionNo: number;
+  puzzleIds: number[];
+  attempts: Record<number, Attempt>;
+  currentIndex: number;
+  finished: boolean;
+  totalPoints: number;
+  totalLy: number;
+  caughtCount: number;
+  completedAt: number | null;
 }
 
 export interface Stats {

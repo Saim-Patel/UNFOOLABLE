@@ -13,43 +13,58 @@ body,
 }
 
 body {
-  @apply bg-ink font-mono text-paper antialiased;
+  @apply bg-ink font-sans text-paper antialiased;
   background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(232, 225, 208, 0.07), transparent 55%),
-    repeating-linear-gradient(0deg, rgba(232, 225, 208, 0.018) 0, rgba(232, 225, 208, 0.018) 1px, transparent 1px, transparent 6px);
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 18%, rgba(139, 92, 246, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 10% 80%, rgba(251, 191, 36, 0.06), transparent 60%),
+    linear-gradient(180deg, #04060e 0%, #070b18 55%, #04060e 100%);
+  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: rgba(214, 59, 47, 0.55);
+  background: rgba(56, 189, 248, 0.35);
   color: #fff;
 }
 
 @layer components {
   .file-card {
-    @apply relative rounded-md border border-paper/15 bg-coal/90 shadow-[0_8px_30px_rgba(0,0,0,0.45)];
+    @apply relative rounded-2xl border border-white/10 bg-coal/75 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.0) 100%);
   }
   .file-tab {
-    @apply absolute -top-3 left-4 rounded-sm bg-paper px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyan2/30 bg-cyan2/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan2;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-md border px-5 py-3 font-mono text-sm font-semibold uppercase tracking-widest transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber2 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center rounded-xl border px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
-    @apply btn border-stamp bg-stamp text-white hover:bg-[#e24a3d] active:translate-y-px;
+    @apply btn border-cyan2/50 bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 text-white shadow-[0_0_24px_rgba(56,189,248,0.35)] hover:brightness-110 active:scale-[0.99];
+  }
+  .btn-danger {
+    @apply btn border-stamp/50 bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-[0_0_22px_rgba(244,63,94,0.3)] hover:brightness-110 active:scale-[0.99];
   }
   .btn-ghost {
-    @apply btn border-paper/30 bg-transparent text-paper hover:border-paper/60 hover:bg-paper/5;
+    @apply btn border-white/15 bg-white/[0.04] text-paper hover:border-cyan2/40 hover:bg-white/[0.08];
   }
   .stamp {
-    @apply inline-block origin-center rounded-sm border-[6px] px-5 py-1 font-type text-6xl uppercase tracking-widest;
-    box-shadow: 0 0 0 3px currentColor inset;
+    @apply inline-block origin-center rounded-xl border-[3px] px-5 py-1.5 font-display text-4xl font-bold uppercase tracking-[0.16em] backdrop-blur-sm sm:text-5xl;
+    box-shadow: 0 0 28px currentColor, inset 0 0 18px currentColor;
+  }
+  .glow-text {
+    background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 85%, #fde68a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-slam,
-  .animate-rise {
+  .animate-rise,
+  .animate-float,
+  .animate-pulse-glow {
     animation: none !important;
   }
 }
