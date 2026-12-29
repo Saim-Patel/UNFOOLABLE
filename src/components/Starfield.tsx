@@ -4,13 +4,10 @@ interface Star {
   x: number;
   y: number;
   r: number;
-  baseAlpha: number;
-  speed: number;
-  phase: number;
-  hue: string;
+  a: number;
 }
 
-/** Subtle animated deep-space starfield canvas behind the entire app. */
+/** Very subtle, crisp, calm night-sky starfield (no neon, no clutter). */
 export function Starfield() {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
@@ -20,59 +17,45 @@ export function Starfield() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    let w = 0;
-    let h = 0;
-    const stars: Star[] = [];
-
-    const hues = ["255,255,255", "186,230,253", "221,214,254", "254,240,138"];
-
-    const resize = () => {
+    const render = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
-      stars.length = 0;
-      const count = Math.min(130, Math.floor((w * h) / 9500));
+      let seed = 1337;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const count = Math.min(65, Math.floor((w * h) / 18000));
+      const stars: Star[] = [];
       for (let i = 0; i < count; i++) {
         stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.45 + 0.35,
-          baseAlpha: Math.random() * 0.6 + 0.2,
-          speed: Math.random() * 0.0014 + 0.0004,
-          phase: Math.random() * Math.PI * 2,
-          hue: hues[Math.floor(Math.random() * hues.length)],
+          x: rand() * w,
+          y: rand() * h,
+          r: rand() > 0.85 ? 1.25 : 0.8,
+          a: rand() * 0.35 + 0.08,
         });
       }
-    };
 
-    const draw = (t: number) => {
-      ctx.clearRect(0, 0, w, h);
       for (const s of stars) {
-        const twinkle = reduced ? 1 : 0.6 + 0.4 * Math.sin(t * s.speed + s.phase);
-        const a = s.baseAlpha * twinkle;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${s.hue},${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(241, 245, 249, ${s.a.toFixed(3)})`;
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (!reduced) raf = requestAnimationFrame(draw);
     };
 
-    resize();
-    raf = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-    };
+    render();
+    window.addEventListener("resize", render);
+    return () => window.removeEventListener("resize", render);
   }, []);
 
   return (

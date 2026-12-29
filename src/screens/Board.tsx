@@ -4,76 +4,51 @@ import { allMissions, bestLy, currentStreak, totalLy, totalPoints } from "../lib
 
 export function Board() {
   const missions = allMissions();
-  const totalPts = totalPoints();
-  const { rank } = rankFor(totalPts);
+  const { rank } = rankFor(totalPoints());
 
   return (
-    <div className="animate-rise space-y-5">
+    <div className="animate-rise space-y-6">
       <div>
-        <h2 className="glow-text font-display text-3xl font-black sm:text-4xl">Flight Log</h2>
-        <p className="mt-2 text-sm text-paperdim">
-          Your personal deep-space mission history, distance totals, and streak saved locally on this device.
-        </p>
+        <h2 className="text-2xl font-bold tracking-tight text-paper">Flight log</h2>
+        <p className="mt-1 text-sm text-paperdim">Rank: <span className="text-paper">{rank.label}</span></p>
       </div>
 
-      <section className="grid grid-cols-3 gap-3 text-center">
-        <div className="file-card p-4">
-          <p className="font-display text-lg font-bold text-paper sm:text-xl">{formatLy(totalLy())}</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Total Dist</p>
+      <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-4 text-center">
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{formatLy(totalLy())}</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Total</p>
         </div>
-        <div className="file-card p-4">
-          <p className="font-display text-lg font-bold text-amber2 sm:text-xl">{formatLy(bestLy())}</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Best Run</p>
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{formatLy(bestLy())}</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Best</p>
         </div>
-        <div className="file-card p-4">
-          <p className="font-display text-lg font-bold text-cyan2 sm:text-xl">{currentStreak()}d</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-paperdim">Streak</p>
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{currentStreak()}d</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Streak</p>
         </div>
-      </section>
-
-      <section className="file-card p-5">
-        <div className="flex items-center justify-between">
-          <span className="file-tab">Recent Missions</span>
-          <span className="font-mono text-xs text-amber2">{rank.label}</span>
-        </div>
-
-        {missions.length === 0 ? (
-          <p className="mt-4 text-sm text-paperdim">
-            No missions logged yet. Launch today’s 10-transmission flight to record your first distance.
-          </p>
-        ) : (
-          <ul className="mt-4 space-y-2">
-            {missions.map((m) => (
-              <li
-                key={m.date}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 text-sm"
-              >
-                <div>
-                  <p className="font-mono text-xs font-semibold text-paper">
-                    Mission #{String(m.missionNo).padStart(3, "0")}
-                  </p>
-                  <p className="font-mono text-[10px] text-paperdim">
-                    {m.date} · {m.caughtCount}/10 caught
-                  </p>
-                </div>
-                <div className="text-right font-mono">
-                  <p className="text-sm font-semibold text-amber2">{formatLy(m.totalLy)}</p>
-                  <p className="text-[10px] text-paperdim">{m.finished ? "complete" : "in progress"}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <div className="grid grid-cols-2 gap-3">
-        <button className="btn-primary" onClick={() => go("/mission")}>
-          Daily Mission
-        </button>
-        <button className="btn-ghost" onClick={() => go("/")}>
-          Command Deck
-        </button>
       </div>
+
+      {missions.length === 0 ? (
+        <p className="text-sm text-paperdim">No missions yet. Complete today’s 10 questions to log your first score.</p>
+      ) : (
+        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-coal">
+          {missions.map((m) => (
+            <div key={m.date} className="flex items-center justify-between px-4 py-3 text-sm">
+              <div>
+                <p className="font-medium text-paper">Mission #{String(m.missionNo).padStart(3, "0")}</p>
+                <p className="font-mono text-[11px] text-paperdim">
+                  {m.date} · {m.caughtCount}/10 caught
+                </p>
+              </div>
+              <p className="font-mono text-sm text-paper">{formatLy(m.totalLy)}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <button className="btn-primary w-full" onClick={() => go("/mission")}>
+        Play today’s mission
+      </button>
     </div>
   );
 }

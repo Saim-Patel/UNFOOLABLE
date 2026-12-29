@@ -15,13 +15,13 @@ export const PRIOR_CATCH_RATE: Record<number, number> = { 1: 0.8, 2: 0.65, 3: 0.
 export const PRIOR_WEIGHT = 10;
 
 export const TIERS: Record<TierKey, Tier> = {
-  lost: { key: "lost", label: "Lost in Orbit", emoji: "⬛", color: "#64748b" },
-  low: { key: "low", label: "Low Orbit", emoji: "🟦", color: "#60a5fa" },
-  lunar: { key: "lunar", label: "Lunar Drift", emoji: "🔹", color: "#38bdf8" },
-  solar: { key: "solar", label: "Solar Wind", emoji: "🩵", color: "#2dd4bf" },
-  nebula: { key: "nebula", label: "Nebula Cut", emoji: "🟪", color: "#a78bfa" },
-  horizon: { key: "horizon", label: "Event Horizon", emoji: "🟧", color: "#fb923c" },
-  quasar: { key: "quasar", label: "One in a Quasar", emoji: "🟨", color: "#fbbf24" },
+  lost: { key: "lost", label: "Lost in Orbit", emoji: "⬛", color: "#334155" },
+  low: { key: "low", label: "Low Orbit", emoji: "🟦", color: "#64748b" },
+  lunar: { key: "lunar", label: "Lunar Drift", emoji: "🔹", color: "#7da2c4" },
+  solar: { key: "solar", label: "Solar Wind", emoji: "🩵", color: "#4ea8b8" },
+  nebula: { key: "nebula", label: "Nebula Cut", emoji: "🟪", color: "#8b8cc7" },
+  horizon: { key: "horizon", label: "Event Horizon", emoji: "🟧", color: "#e08a4b" },
+  quasar: { key: "quasar", label: "One in a Quasar", emoji: "🟨", color: "#f5b841" },
 };
 
 export function effectiveCatchRate(difficulty: number, plays = 0, caught = 0): number {

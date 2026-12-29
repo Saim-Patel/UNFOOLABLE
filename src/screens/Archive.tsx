@@ -10,47 +10,35 @@ export function Archive() {
 
   return (
     <div className="animate-rise">
-      <h2 className="glow-text font-display text-3xl font-black sm:text-4xl">Archive Vault</h2>
-      <p className="mt-2 text-sm text-paperdim">
-        All 30 verified AI transmissions. Files highlighted in cyan are part of today’s 10-question mission.
-      </p>
+      <h2 className="text-2xl font-bold tracking-tight text-paper">Archive</h2>
+      <p className="mt-1 text-sm text-paperdim">30 verified cases. Practice anytime.</p>
 
-      <ul className="mt-6 space-y-2.5">
+      <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-coal">
         {PUZZLES.map((p) => {
           const isToday = dailySet.has(p.id);
           return (
-            <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => go(isToday && !mission.finished ? "/mission" : `/case/${p.id}`)}
-                className={`file-card flex w-full items-center justify-between gap-3 p-4 text-left transition hover:border-cyan2/40 hover:bg-white/[0.04] ${
-                  isToday ? "border-cyan2/30" : ""
-                }`}
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paperdim">
-                    <span>#{String(p.id).padStart(2, "0")}</span>
-                    <span>·</span>
-                    <span>{p.category}</span>
-                    {isToday && (
-                      <span className="rounded-full border border-cyan2/40 bg-cyan2/15 px-2 py-0.5 text-[9px] text-cyan2">
-                        Today
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 truncate text-sm text-paper">{p.asked}</p>
-                  <div className="mt-2">
-                    <DifficultyDots level={p.difficulty} />
-                  </div>
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => go(isToday && !mission.finished ? "/mission" : `/case/${p.id}`)}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-slate2/60"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-[11px] text-paperdim">
+                  <span className="font-mono">#{String(p.id).padStart(2, "0")}</span>
+                  <span>{p.category}</span>
+                  <DifficultyDots level={p.difficulty} />
+                  {isToday && <span className="font-semibold text-amber2">Today</span>}
                 </div>
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-cyan2">
-                  {isToday && !mission.finished ? "Play" : "Practice"} →
-                </span>
-              </button>
-            </li>
+                <p className="mt-1 truncate text-sm text-paper">{p.asked}</p>
+              </div>
+              <span className="shrink-0 text-xs text-paperdim">
+                {isToday && !mission.finished ? "Play" : "Practice"} →
+              </span>
+            </button>
           );
         })}
-      </ul>
+      </div>
     </div>
   );
 }

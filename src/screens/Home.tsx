@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NextCaseCountdown, OrbitTracker } from "../components/bits";
 import { getToday } from "../lib/game";
 import { go } from "../lib/route";
-import { DAILY_COUNT, MAX_DAILY_LY, formatLy, rankFor } from "../lib/scoring";
+import { DAILY_COUNT, formatLy, rankFor } from "../lib/scoring";
 import {
   bestLy,
   currentStreak,
@@ -23,7 +23,7 @@ export function Home() {
   const ly = totalLy();
   const best = bestLy();
   const streak = currentStreak(today.date);
-  const { rank, next, progress } = rankFor(pts);
+  const { rank } = rankFor(pts);
 
   const [nick, setNick] = useState(getNickname());
   const [editing, setEditing] = useState(false);
@@ -37,57 +37,25 @@ export function Home() {
   };
 
   return (
-    <div className="animate-rise">
-      {/* Hero */}
-      <div className="pb-8 pt-6 text-center">
-        <div className="mx-auto mb-5 flex h-16 w-16 animate-float items-center justify-center rounded-full border border-cyan2/30 bg-gradient-to-br from-cyan-500/20 via-violet-500/15 to-amber-500/10 shadow-[0_0_40px_rgba(56,189,248,0.28)]">
-          <svg viewBox="0 0 64 64" className="h-10 w-10" aria-hidden="true">
-            <ellipse
-              cx="32"
-              cy="32"
-              rx="24"
-              ry="9"
-              transform="rotate(-22 32 32)"
-              fill="none"
-              stroke="#38bdf8"
-              strokeWidth="2.5"
-              opacity="0.85"
-            />
-            <circle cx="32" cy="32" r="10" fill="url(#planetGrad)" />
-            <circle cx="48" cy="21" r="2.8" fill="#fbbf24" />
-            <defs>
-              <radialGradient id="planetGrad" cx="35%" cy="35%" r="70%">
-                <stop offset="0%" stopColor="#e0f2fe" />
-                <stop offset="55%" stopColor="#38bdf8" />
-                <stop offset="100%" stopColor="#6366f1" />
-              </radialGradient>
-            </defs>
-          </svg>
-        </div>
-
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-cyan2">
-          Daily Deep-Space Mission · #{String(mission.missionNo).padStart(3, "0")}
+    <div className="animate-rise pt-6 sm:pt-10">
+      {/* Minimal Krillion-style centered hero */}
+      <div className="text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-paperdim">
+          Mission #{String(mission.missionNo).padStart(3, "0")}
         </p>
-        <h1 className="glow-text mt-3 font-display text-4xl font-black tracking-[0.08em] sm:text-6xl">
-          UNFOOLABLE
+        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-paper sm:text-5xl">
+          Spot the AI’s lie.
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-paper/80">
-          Ten AI transmissions. Five claims each. One lie.
-          <br />
-          Spot the deception to fly up to <span className="font-semibold text-amber2">{formatLy(MAX_DAILY_LY)}</span>.
+        <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-paperdim">
+          {DAILY_COUNT} daily questions. Five claims each. One is false. Fly up to 10,000 light-years.
         </p>
       </div>
 
-      {/* Primary Daily Mission Card */}
-      <section className="file-card overflow-hidden p-6">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="file-tab">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan2" />
-            {mission.finished ? "Mission Complete" : inProgress ? "Flight In Progress" : "Ready For Launch"}
-          </span>
-          <span className="font-mono text-xs text-paperdim">
-            {completedCount}/{DAILY_COUNT} transmissions
-          </span>
+      {/* Action block */}
+      <div className="surface mt-8 p-6">
+        <div className="mb-3 flex items-center justify-between font-mono text-xs text-paperdim">
+          <span>{mission.finished ? "Today complete" : `${completedCount} of ${DAILY_COUNT} done`}</span>
+          <span>{formatLy(mission.totalLy)}</span>
         </div>
 
         <OrbitTracker
@@ -98,138 +66,84 @@ export function Home() {
 
         {mission.finished ? (
           <div className="mt-6 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-paperdim">Distance Reached</p>
-            <p className="glow-text mt-1 font-display text-5xl font-black">{formatLy(mission.totalLy)}</p>
-            <p className="mt-2 font-mono text-xs text-paperdim">
-              {mission.totalPoints}/1,000 pts · {mission.caughtCount}/{DAILY_COUNT} lies caught
+            <p className="font-mono text-4xl font-medium tracking-tight text-paper">
+              {formatLy(mission.totalLy)}
             </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-1 text-xs text-paperdim">
+              {mission.caughtCount} of {DAILY_COUNT} caught · {mission.totalPoints}/1,000 pts
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <button className="btn-primary flex-1" onClick={() => go("/mission")}>
-                View Debrief & Share
+                See results & share
               </button>
               <button className="btn-ghost flex-1" onClick={() => go("/archive")}>
-                Practice Archive
+                Practice archive
               </button>
             </div>
-            <p className="mt-4 font-mono text-xs text-paperdim">
-              Next mission launches in <NextCaseCountdown />
+            <p className="mt-4 text-xs text-paperdim">
+              Next mission in <NextCaseCountdown />
             </p>
           </div>
         ) : (
           <div className="mt-6">
-            <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-xl border border-white/10 bg-black/25 p-3">
-                <p className="font-display text-xl font-bold text-paper">{DAILY_COUNT}</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-paperdim">Cases</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/25 p-3">
-                <p className="font-display text-xl font-bold text-cyan2">30s</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-paperdim">Per Case</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/25 p-3">
-                <p className="font-display text-xl font-bold text-amber2">10k</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-paperdim">Max ly</p>
-              </div>
-            </div>
-
-            <button className="btn-primary mt-5 w-full !py-3.5 !text-sm" onClick={() => go("/mission")}>
-              {inProgress ? `Resume Transmission ${String(completedCount + 1).padStart(2, "0")}/10` : "Launch Daily Mission"}
+            <button className="btn-primary w-full py-3.5 text-[15px]" onClick={() => go("/mission")}>
+              {inProgress ? `Continue (${completedCount + 1}/${DAILY_COUNT})` : "Play today’s mission"}
             </button>
-
-            <p className="mt-3 text-center font-mono text-[11px] text-paperdim">
-              Next rotation in <NextCaseCountdown />
+            <p className="mt-3 text-center text-xs text-paperdim">
+              30 seconds per question · Next set in <NextCaseCountdown />
             </p>
           </div>
         )}
-      </section>
+      </div>
 
-      {/* Pilot Telemetry */}
-      <section className="file-card mt-5 p-5">
-        <div className="flex items-center justify-between">
-          <span className="file-tab">Pilot Telemetry</span>
-          {streak > 0 && (
-            <span className="rounded-full border border-amber2/35 bg-amber2/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber2">
-              {streak}-day streak
-            </span>
-          )}
+      {/* Clean horizontal hairline stats (no boxy cards) */}
+      <div className="mt-8 grid grid-cols-3 divide-x divide-line border-y border-line py-4 text-center">
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{formatLy(ly)}</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Total</p>
         </div>
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{formatLy(best)}</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Best</p>
+        </div>
+        <div>
+          <p className="font-mono text-base font-medium text-paper">{streak}d</p>
+          <p className="mt-0.5 text-[11px] text-paperdim">Streak</p>
+        </div>
+      </div>
 
-        <div className="mt-4 flex items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-paperdim">Rank</p>
-            <p className="mt-0.5 font-display text-2xl font-bold text-paper">{rank.label}</p>
+      {/* Subtle footer identity row */}
+      <div className="mt-5 flex items-center justify-between text-xs text-paperdim">
+        <span>Rank: <span className="text-paper">{rank.label}</span></span>
+        {editing ? (
+          <div className="flex items-center gap-2">
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              maxLength={20}
+              aria-label="Your name"
+              className="w-32 rounded-lg border border-line bg-coal px-2.5 py-1 text-xs text-paper outline-none focus:border-amber2"
+            />
+            <button
+              className="font-semibold text-amber2 disabled:opacity-40"
+              onClick={saveNick}
+              disabled={!isValidNickname(draft)}
+            >
+              Save
+            </button>
           </div>
-          <div className="text-right font-mono text-xs text-paperdim">
-            <p className="text-paper">{formatLy(ly)} total</p>
-            <p className="mt-0.5">
-              Best: <span className="text-amber2">{formatLy(best)}</span>
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-cyan2 via-violet2 to-amber2 transition-all duration-500"
-            style={{ width: `${Math.max(4, progress * 100)}%` }}
-          />
-        </div>
-        {next && (
-          <p className="mt-1.5 font-mono text-[11px] text-paperdim">
-            {(next.min - pts).toLocaleString("en-US")} pts to {next.label}
-          </p>
+        ) : (
+          <button
+            className="hover:text-paper"
+            onClick={() => {
+              setDraft(nick);
+              setEditing(true);
+            }}
+          >
+            {nick} <span className="underline underline-offset-2">edit</span>
+          </button>
         )}
-
-        <div className="mt-4 border-t border-white/10 pt-3 text-sm">
-          {editing ? (
-            <div className="flex gap-2">
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                maxLength={20}
-                aria-label="Your callsign"
-                className="min-w-0 flex-1 rounded-xl border border-white/20 bg-black/40 px-3 py-2 font-mono text-xs outline-none focus:border-cyan2"
-              />
-              <button className="btn-primary !px-4 !py-2" onClick={saveNick} disabled={!isValidNickname(draft)}>
-                Save
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs">
-                <span className="text-paperdim">Callsign: </span>
-                <span className="text-paper">{nick}</span>
-              </span>
-              <button
-                className="font-mono text-xs text-cyan2 underline underline-offset-4 hover:text-paper"
-                onClick={() => {
-                  setDraft(nick);
-                  setEditing(true);
-                }}
-              >
-                Edit
-              </button>
-            </div>
-          )}
-          {editing && !isValidNickname(draft) && (
-            <p className="mt-1 font-mono text-[11px] text-paperdim">
-              2 to 20 letters, numbers, spaces, dots, dashes or underscores.
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* Nav */}
-      <nav className="mt-5 grid grid-cols-3 gap-3">
-        <button className="btn-ghost !px-2" onClick={() => go("/how")}>
-          How to play
-        </button>
-        <button className="btn-ghost !px-2" onClick={() => go("/archive")}>
-          Archive (30)
-        </button>
-        <button className="btn-ghost !px-2" onClick={() => go("/board")}>
-          Ranks
-        </button>
-      </nav>
+      </div>
     </div>
   );
 }
