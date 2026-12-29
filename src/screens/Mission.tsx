@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RichText } from "../components/RichText";
 import { AscentChart, DifficultyDots, NextCaseCountdown, OrbitTracker, Stamp } from "../components/bits";
 import { getPuzzle, getToday } from "../lib/game";
-import { go } from "../lib/route";
 import {
   DAILY_COUNT,
   PROOF_SECONDS,
